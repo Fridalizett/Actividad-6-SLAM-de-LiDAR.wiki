@@ -1,4 +1,4 @@
-#Actividad 6 (SLAM de LiDAR)
+# Actividad 6 (SLAM de LiDAR)
 
 Implementar el código requerido para generar el seguimiento de los siguientes waypoints de forma aleatoria, ajustando los parámetros: sampleTime, tVec, initPose, lidar.scanAngles, lidar.maxRange, waypoints, controller.LookaheadDistance, controller.DesiredLinearVelocity y controller.MaxAngularVelocity. Evadiendo los obstáculos del mapa de navegación “exampleMap”
 

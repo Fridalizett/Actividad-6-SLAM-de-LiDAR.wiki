@@ -2,6 +2,79 @@
 
 Implementar el código requerido para generar el seguimiento de los siguientes waypoints de forma aleatoria, ajustando los parámetros: sampleTime, tVec, initPose, lidar.scanAngles, lidar.maxRange, waypoints, controller.LookaheadDistance, controller.DesiredLinearVelocity y controller.MaxAngularVelocity. Evadiendo los obstáculos del mapa de navegación “exampleMap”
 
-![IMG_20230506_223932](https://user-images.githubusercontent.com/100945720/236657917-cc5018d7-d58c-4c85-8714-52a115f4786e.jpg)
+Trayectoria 1 
+
+![image](https://github.com/Fridalizett/Actividad-6-SLAM-de-LiDAR/assets/100945720/78aee409-8a20-4669-a62b-f009a28cd334)
+
+``` MATLAB
+%% Simulation setup
+% Define Vehicle
+R = 0.1;                        % Wheel radius [m]
+L = 0.5;                        % Wheelbase [m]
+dd = DifferentialDrive(R,L);
+
+% Sample time and time array
+sampleTime = 0.1;              % Sample time [s]
+tVec = 0:sampleTime:22;        % Time array
+
+% Initial conditions
+initPose = [4;2;pi/2];            % Initial pose (x y theta)
+pose = zeros(3,numel(tVec));   % Pose matrix
+pose(:,1) = initPose;
+
+% Load map
+close all
+load exampleMap
+
+% Create lidar sensor
+lidar = LidarSensor;
+lidar.sensorOffset = [0,0];
+lidar.scanAngles = linspace(-pi/2,pi/2,51);
+lidar.maxRange = 5;
+
+% Create visualizer
+viz = Visualizer2D;
+viz.hasWaypoints = true;
+viz.mapName = 'map';
+attachLidarSensor(viz,lidar);
+
+%% Path planning and following
+
+% Create waypoints
+waypoints = [4 2;
+             4 6;
+             9 6;
+             9 2];
+
+% Pure Pursuit Controller
+controller = controllerPurePursuit;
+controller.Waypoints = waypoints;
+controller.LookaheadDistance = 0.8;
+controller.DesiredLinearVelocity = 0.75;
+controller.MaxAngularVelocity = 1.5;
+```
+![image](https://github.com/Fridalizett/Actividad-6-SLAM-de-LiDAR/assets/100945720/7f9fe604-0774-406b-8246-0fa96ffb1dcd)
+
+
+Trayectoria 2
+
+![image](https://github.com/Fridalizett/Actividad-6-SLAM-de-LiDAR/assets/100945720/4c2b1a8b-51e0-4c43-aa34-0e280087aab5)
+
+
+``` MATLAB
+```
+
+Trayectoria 3
+
+![image](https://github.com/Fridalizett/Actividad-6-SLAM-de-LiDAR/assets/100945720/8d467bb5-d767-46cf-b2d1-5adc176da745)
+
+
+``` MATLAB
+```
+
+Trayectoria 4
+
+``` MATLAB
+```
 
 Implementar el código requerido para generar el seguimiento de los siguientes waypoints de forma secuencial: (1, 2), (2, 10), (11, 8), (8, 2), (8, 8) y (1, 2) ajustando los parámetros: sampleTime, tVec, initPose, scanAngles, lidar.maxRange, waypoints,controller.LookaheadDistance, controller.DesiredLinearVelocity y controller.MaxAngularVelocity. Evadiendo los obstáculos del mapa de navegación “exampleMap”

@@ -1,5 +1,7 @@
 # Actividad 6 (SLAM de LiDAR)
 
+LIDAR (Light Detection and Ranging), es una tecnología que utiliza pulsos de luz láser para medir distancias y crear mapas tridimensionales de objetos y entornos. Funciona enviando ráfagas de luz láser y midiendo el tiempo que tarda en rebotar y regresar al sensor. Con esta información, el LIDAR puede determinar la distancia precisa a un objeto y crear un mapa detallado de su forma y estructura.
+
 **Implementar el código requerido para generar el seguimiento de los siguientes waypoints de forma aleatoria, ajustando los parámetros: sampleTime, tVec, initPose, lidar.scanAngles, lidar.maxRange, waypoints, controller.LookaheadDistance, controller.DesiredLinearVelocity y controller.MaxAngularVelocity. Evadiendo los obstáculos del mapa de navegación “exampleMap”**
 
 Trayectoria 1 
@@ -244,5 +246,5 @@ controller.MaxAngularVelocity = 0.9;
 ```
 ![image](https://github.com/Fridalizett/Actividad-6-SLAM-de-LiDAR/assets/100945720/f03ab730-352a-4197-913a-5b97ffb42163)
 
-Para alcanzar las trayectorias se modificaron diversos parámetros, para así lograr llegar lo más cercano posible a las coordenadas predefinidas
+Para alcanzar las trayectorias se modificaron diversos parámetros, para así lograr llegar lo más cercano posible a las coordenadas predefinidas, podemos observar que para algunos puntos es más complicado llegar que para otros, por lo que el ajuste de cada parámetro para cada ruta en particular es muy importante, incluso la trayectoria a seguir se debe escribir pensando en que se pueda llegar de mejor manera a cada punto.
 
